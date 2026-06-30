@@ -1,24 +1,15 @@
-import { getProductsBySearch } from '@/src/api/ProductsApi';
-import { Product } from '@/src/api/productsResponse.dto';
 import SearchList from '@/src/components/searchList';
+import useSearchProductDetails from '@/src/hooks/products/useSearchProduct';
 import colors from '@/src/theme/colors';
 import { Ionicons } from '@expo/vector-icons';
 import * as _ from 'lodash';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const SearchBar = () => {
-  const [searchProducts, setSearchProducts] = useState<Product[]>([]);
-  const fetchProductsBySearch = async (text: string) => {
-    if (_.isEmpty(text)) {
-      setSearchProducts([]);
-      return;
-    }
-    const searchResponse = await getProductsBySearch(text);
-
-    setSearchProducts(searchResponse?.products);
-  };
+  const [searchWord, setSearchWord] = useState<string>('');
+  const { data: searchProducts, isLoading } = useSearchProductDetails(searchWord);
 
   return (
     <SafeAreaView>
@@ -30,11 +21,12 @@ const SearchBar = () => {
           placeholderTextColor={colors.textSecondary}
           autoFocus
           onChangeText={_.debounce((text: string) => {
-            fetchProductsBySearch(text);
+            setSearchWord(text);
           }, 300)}
         />
       </View>
-      {searchProducts.length && <SearchList searchProducts={searchProducts} />}
+      {searchProducts?.products?.length && <SearchList searchProducts={searchProducts?.products} />}
+      {isLoading && <ActivityIndicator animating />}
     </SafeAreaView>
   );
 };

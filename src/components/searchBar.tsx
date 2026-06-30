@@ -1,21 +1,17 @@
-import { Ionicons } from "@expo/vector-icons";
-import _ from "lodash";
-import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import _ from 'lodash';
+import { useState } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-const SearchBar = ({
-  fetchProductsBySearch,
-}: {
-  fetchProductsBySearch: (text: string) => Promise<void>;
-}) => {
+const SearchBar = ({ fetchProductsBySearch }: { fetchProductsBySearch: (text: string) => Promise<void> }) => {
   const [showSearch, setShowSearch] = useState(false);
 
   return (
     <>
       <View
         style={{
-          flexDirection: "row",
-          alignItems: "center",
+          flexDirection: 'row',
+          alignItems: 'center',
           margin: 10,
         }}
       >
@@ -29,8 +25,8 @@ const SearchBar = ({
         <Text
           style={{
             fontSize: 16,
-            color: "#007AFF",
-            fontWeight: "bold",
+            color: '#007AFF',
+            fontWeight: 'bold',
           }}
           onPress={() => setShowSearch((prev) => !prev)}
         >
@@ -40,12 +36,7 @@ const SearchBar = ({
 
       {showSearch && (
         <View style={styles.searchContainer}>
-          <Ionicons
-            name="search"
-            size={22}
-            color="#888"
-            style={styles.searchIcon}
-          />
+          <Ionicons name="search" size={22} color="#888" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
             placeholder="Search products..."
@@ -65,15 +56,15 @@ export default SearchBar;
 
 const styles = StyleSheet.create({
   searchContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#fff",
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
     borderRadius: 12,
     margin: 10,
     paddingHorizontal: 12,
-    borderColor: "#007AFF",
+    borderColor: '#007AFF',
     borderWidth: 2,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -86,8 +77,8 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 44,
     fontSize: 16,
-    color: "#222",
-    backgroundColor: "transparent",
+    color: '#222',
+    backgroundColor: 'transparent',
     borderWidth: 0,
   },
 });

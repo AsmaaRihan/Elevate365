@@ -3,8 +3,8 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { I18nextProvider } from 'react-i18next';
 
 import '@/ReactotronConfig';
-import ProductListItem from '@/src/components/productListItem';
-import { useProducts } from '@/src/hooks/useProducts/useProducts';
+import ProductListItem from '@/src/components/ProductListItem';
+import { useProducts } from '@/src/hooks/products/useProducts';
 import i18n from '@/src/language';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,7 +19,6 @@ export default function Index() {
     <SafeAreaView edges={['top']}>
       <I18nextProvider i18n={i18n}>
         <View>
-          (
           <FlatList
             data={products}
             numColumns={2}
@@ -45,7 +44,6 @@ export default function Index() {
             refreshing={loading}
             onRefresh={() => console.warn('Refreshing...')}
           />
-          )
         </View>
       </I18nextProvider>
     </SafeAreaView>

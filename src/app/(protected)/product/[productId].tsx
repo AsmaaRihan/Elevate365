@@ -1,8 +1,8 @@
 import Card from '@/src/components/card';
-import useProductDetails from '@/src/hooks/useProducts/useProductDetails';
+import useProductDetails from '@/src/hooks/products/useProductDetails';
 import colors from '@/src/theme/colors';
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, FlatList, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function Category() {
@@ -13,10 +13,20 @@ export default function Category() {
   if (isLoading) {
     return <ActivityIndicator />;
   }
+
+  if (!product) {
+    return;
+  }
+
   return (
     <View style={styles.viewStyle}>
+      <Stack.Screen
+        options={{
+          title: `${product?.title}`,
+        }}
+      />
       <ScrollView style={styles.container}>
-        <Image style={styles.productImage} source={{ uri: product?.images?.[0] }} resizeMode="contain" />
+        <Image style={styles.productImage} source={{ uri: product?.thumbnail }} resizeMode="contain" />
         <Text style={styles.titleStyle}>{product?.title}</Text>
         <Text style={styles.categoryStyle}>{product?.category}</Text>
         <View style={styles.ratingRow}>

@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { View } from "react-native";
+import { ReactNode } from 'react';
+import { View } from 'react-native';
 
 const Card = ({ children }: { children: ReactNode }) => {
   return (
@@ -7,7 +7,7 @@ const Card = ({ children }: { children: ReactNode }) => {
       style={{
         padding: 10,
         borderRadius: 20,
-        backgroundColor: "#b3babacf",
+        backgroundColor: '#b3babacf',
         margin: 4,
       }}
     >

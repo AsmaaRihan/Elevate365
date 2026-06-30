@@ -1,5 +1,5 @@
 const config = {
-  URL: "https://dummyjson.com/",
+  URL: 'https://dummyjson.com/',
   TIMEOUT: 10000,
 };
 

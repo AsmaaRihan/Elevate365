@@ -1,14 +1,14 @@
 const Colors = {
-  primary: '#007AFF', // iOS blue
-  secondary: '#0056b3', // darker blue
-  accent: '#3399FF', // lighter blue
-  background: '#FFFFFF', // white
-  surface: '#F9F9F9', // off-white
-  text: '#222222', // dark text
-  textSecondary: '#888888', // secondary text
-  border: '#E5E5E5', // light border
-  error: '#FF3B30', // red for errors
-  success: '#207a2fff', // green for success
+  primary: '#007AFF',
+  secondary: '#0056b3',
+  accent: '#3399FF',
+  background: '#FFFFFF',
+  surface: '#F9F9F9',
+  text: '#222222',
+  textSecondary: '#888888',
+  border: '#E5E5E5',
+  error: '#FF3B30',
+  success: '#207a2fff',
 };
 
 export default Colors;
