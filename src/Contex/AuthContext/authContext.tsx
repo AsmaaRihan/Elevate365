@@ -8,14 +8,14 @@ SplashScreen.preventAutoHideAsync();
 type AuthProps = {
   isLoggedIn: boolean;
   isReady: boolean;
-  logIn: ({ username, password }: { username: string; password: string }) => void;
+  logIn: ({ username, password }: { username: string; password: string }) => Promise<void>;
   logOut: () => void;
 };
 
 const AuthContext = createContext<AuthProps>({
   isLoggedIn: false,
   isReady: false,
-  logIn: () => {},
+  logIn: async () => {},
   logOut: () => {},
 });
 
@@ -40,18 +40,13 @@ export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
   };
 
   const logIn = async ({ username, password }: { username: string; password: string }) => {
+    const data = await login({ username, password });
+
     setIsLoggedIn(true);
 
-    try {
-      const data = await login({ username, password });
+    storeAuthState({ isLoggedIn: true, token: data.accessToken, refreshToken: data.refreshToken });
 
-      console.log('Login successful:', data);
-
-      storeAuthState({ isLoggedIn: true, token: data.accessToken, refreshToken: data.refreshToken });
-      router.replace('/');
-    } catch (error) {
-      console.log('Login error:', error);
-    }
+    router.replace('/');
   };
 
   const getAuthStateFromStorage = async () => {

@@ -5,5 +5,18 @@
   "details": "Details",
   "view_details": "View Details",
   "go_to_settings": "Go to settings",
-  "posts": "Posts"
+  "posts": "Posts",
+  "search_product": "Search products...",
+  "username": "Username",
+  "password": "Password",
+  "login": "Login",
+  "logout": "Logout",
+  "error_400": "We couldn't process your request. Please check your user name and password and try again.",
+  "error_401": "Your session has expired or you're not signed in. Please sign in and try again.",
+  "error_403": "You don't have permission to perform this action.",
+  "error_404": "The requested resource could not be found.",
+  "error_429": "You're making requests too quickly. Please wait a moment and try again.",
+  "error_500": "Something went wrong on our side. Please try again later.",
+  "error_503": "The service is temporarily unavailable. Please try again later.",
+  "error_default": "An unexpected error occurred. Please try again."
 }

@@ -1,10 +1,11 @@
 import { useAuth } from '@/src/Contex/AuthContext/authContext';
 import colors from '@/src/theme/colors';
-import { changeLanguage } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const SettingsScreen = () => {
   const { logOut } = useAuth();
+  const { t, i18n } = useTranslation();
 
   const languages = [
     { code: 'ar', label: 'العربية' },
@@ -18,10 +19,16 @@ const SettingsScreen = () => {
   return (
     <View style={styles.container}>
       {languages.map((lang) => (
-        <Button key={lang.code} onPress={() => changeLanguage(lang.code)} title={lang.label} />
+        <Button
+          key={lang.code}
+          onPress={() => {
+            i18n.changeLanguage(lang.code);
+          }}
+          title={lang.label}
+        />
       ))}
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-        <Text style={styles.logoutButtonText}>Log Out</Text>
+        <Text style={styles.logoutButtonText}>{t('logout')}</Text>
       </TouchableOpacity>
     </View>
   );
