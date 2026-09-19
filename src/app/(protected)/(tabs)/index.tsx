@@ -2,12 +2,11 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { I18nextProvider } from 'react-i18next';
 
-import '@/ReactotronConfig';
-import ProductListItem from '@/src/components/ProductListItem';
-import { useProducts } from '@/src/hooks/products/useProducts';
-import i18n from '@/src/language';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import ProductListItem from '../../../components/ProductListItem';
+import { useProducts } from '../../../hooks/products/useProducts';
+import i18n from '../../../language';
 
 export default function Index() {
   const router = useRouter();
@@ -25,20 +24,22 @@ export default function Index() {
             keyExtractor={(item) => item?.title}
             key={'products_flat_list'}
             style={styles.flatListStyle}
-            renderItem={({ item }) => (
-              <ProductListItem
-                key={item?.title}
-                item={item}
-                onPress={() =>
-                  router.push({
-                    pathname: `/product/[productId]`,
-                    params: {
-                      productId: item?.id,
-                    },
-                  })
-                }
-              />
-            )}
+            renderItem={({ item }) => {
+              return (
+                <ProductListItem
+                  key={item?.title}
+                  item={item}
+                  onPress={() =>
+                    router.push({
+                      pathname: `/product/[productId]`,
+                      params: {
+                        productId: item?.id,
+                      },
+                    })
+                  }
+                />
+              );
+            }}
             onEndReached={() => fetchNextPage()}
             onEndReachedThreshold={0.5}
             refreshing={loading}

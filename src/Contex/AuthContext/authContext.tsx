@@ -1,7 +1,7 @@
-import { login } from '@/src/api/authAPI';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SplashScreen, useRouter } from 'expo-router';
 import React, { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react';
+import { login } from '../../api/authAPI';
 
 SplashScreen.preventAutoHideAsync();
 

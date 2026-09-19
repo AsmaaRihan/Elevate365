@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import _ from 'lodash';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 const SearchBar = ({ fetchProductsBySearch }: { fetchProductsBySearch: (text: string) => Promise<void> }) => {
   const [showSearch, setShowSearch] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -30,7 +32,7 @@ const SearchBar = ({ fetchProductsBySearch }: { fetchProductsBySearch: (text: st
           }}
           onPress={() => setShowSearch((prev) => !prev)}
         >
-          Search
+          {t('search_title')}
         </Text>
       </View>
 
@@ -39,7 +41,7 @@ const SearchBar = ({ fetchProductsBySearch }: { fetchProductsBySearch: (text: st
           <Ionicons name="search" size={22} color="#888" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search products..."
+            placeholder={t('search_product')}
             placeholderTextColor="#888"
             autoFocus
             onChangeText={_.debounce((text: string) => {

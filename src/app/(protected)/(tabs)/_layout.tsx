@@ -1,8 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
+  const { t } = useTranslation();
+
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
@@ -18,6 +20,15 @@ export default function TabLayout() {
           title: t('search'),
           tabBarIcon: ({ size, color }) => (
             <Feather name="search" size={size} color={color} iconType="solid" />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="posts"
+        options={{
+          title: t('posts'),
+          tabBarIcon: ({ size, color }) => (
+            <Feather name="file-text" size={size} color={color} iconType="solid" />
           ),
         }}
       />

@@ -1,7 +1,20 @@
+import { useEffect } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Product } from '../api/productsResponse.dto';
 
 const ProductListItem = ({ item, onPress }: { item: Product; onPress: () => void }) => {
+  const slowDown = (ms: number) => {
+    const start = Date.now();
+
+    while (Date.now() - start < ms) {
+      // Block the JS thread
+    }
+  };
+
+  useEffect(() => {
+    slowDown(1000); // Slow down the rendering by 1 second
+  }, []);
+
   return (
     <TouchableOpacity style={styles.button} onPress={onPress}>
       <View style={styles.cardView}>

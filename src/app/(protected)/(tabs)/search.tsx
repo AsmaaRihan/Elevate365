@@ -1,13 +1,15 @@
-import SearchList from '@/src/components/searchList';
-import useSearchProductDetails from '@/src/hooks/products/useSearchProduct';
-import colors from '@/src/theme/colors';
 import { Ionicons } from '@expo/vector-icons';
 import * as _ from 'lodash';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import SearchList from '../../../components/searchList';
+import useSearchProductDetails from '../../../hooks/products/useSearchProduct';
+import colors from '../../../theme/colors';
 
 const SearchBar = () => {
+  const { t } = useTranslation();
   const [searchWord, setSearchWord] = useState<string>('');
   const { data: searchProducts, isLoading } = useSearchProductDetails(searchWord);
 
@@ -17,7 +19,7 @@ const SearchBar = () => {
         <Ionicons name="search" size={22} color={colors.textSecondary} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search products..."
+          placeholder={t('search_product')}
           placeholderTextColor={colors.textSecondary}
           autoFocus
           onChangeText={_.debounce((text: string) => {

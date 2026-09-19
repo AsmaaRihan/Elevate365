@@ -1,9 +1,9 @@
-import Card from '@/src/components/card';
-import useProductDetails from '@/src/hooks/products/useProductDetails';
-import colors from '@/src/theme/colors';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, FlatList, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Card from '../../../components/card';
+import useProductDetails from '../../../hooks/products/useProductDetails';
+import colors from '../../../theme/colors';
 
 export default function Category() {
   const { productId } = useLocalSearchParams();

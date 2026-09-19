@@ -1,10 +1,10 @@
-import colors from '@/src/theme/colors';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import FormInput from '../components/formInput';
 import { useAuth } from '../Contex/AuthContext/authContext';
+import colors from '../theme/colors';
 import { mapLoginErrorToMessage } from '../utils/loginErrorMessages';
 
 type LoginFormData = {

@@ -1,7 +1,7 @@
-import { useAuth } from '@/src/Contex/AuthContext/authContext';
-import colors from '@/src/theme/colors';
 import { useTranslation } from 'react-i18next';
 import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useAuth } from '../../../Contex/AuthContext/authContext';
+import colors from '../../../theme/colors';
 
 const SettingsScreen = () => {
   const { logOut } = useAuth();

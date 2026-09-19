@@ -1,8 +1,10 @@
-import { useAuth } from '@/src/Contex/AuthContext/authContext';
 import { Redirect, Stack } from 'expo-router';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../Contex/AuthContext/authContext';
 
 export default function ProtectedLayout() {
+  const { t } = useTranslation();
+
   const { isLoggedIn, isReady } = useAuth();
 
   if (!isReady) {

@@ -1,5 +1,5 @@
-import { getAllProducts } from '@/src/api/ProductsApi';
 import { useInfiniteQuery } from '@tanstack/react-query';
+import { getAllProducts } from '../../api/ProductsApi';
 
 export const useProducts = () => {
   const fetchAllProducts = async ({ pageParam = 0 }) => {

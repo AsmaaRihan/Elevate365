@@ -1,5 +1,5 @@
-import { getProductsById } from '@/src/api/ProductsApi';
 import { useQuery } from '@tanstack/react-query';
+import { getProductsById } from '../../api/ProductsApi';
 
 const useProductDetails = (productId: string) => {
   const fetchProductDetails = async (productId: string) => await getProductsById(productId);
