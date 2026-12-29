@@ -3,7 +3,7 @@
     "name": "Elevate365",
     "slug": "Elevate365",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./src/assets/images/icon.png",
     "scheme": "elevate365",
     "userInterfaceStyle": "automatic",

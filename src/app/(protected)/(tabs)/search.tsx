@@ -1,8 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as _ from 'lodash';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  StyleSheet,
+  TextInput,
+  View
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SearchList from '../../../components/searchList';
 import useSearchProductDetails from '../../../hooks/products/useSearchProduct';
@@ -13,22 +19,29 @@ const SearchBar = () => {
   const [searchWord, setSearchWord] = useState<string>('');
   const { data: searchProducts, isLoading } = useSearchProductDetails(searchWord);
 
+  useEffect(() => {
+    setSearchWord('');
+  }, []);
+
   return (
     <SafeAreaView>
-      <View style={styles.searchContainer}>
-        <Ionicons name="search" size={22} color={colors.textSecondary} style={styles.searchIcon} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder={t('search_product')}
-          placeholderTextColor={colors.textSecondary}
-          autoFocus
-          onChangeText={_.debounce((text: string) => {
-            setSearchWord(text);
-          }, 300)}
-        />
-      </View>
-      {searchProducts?.products?.length && <SearchList searchProducts={searchProducts?.products} />}
-      {isLoading && <ActivityIndicator animating />}
+      <KeyboardAvoidingView>
+        <View style={styles.searchContainer}>
+          <Ionicons name="search" size={22} color={colors.textSecondary} style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder={t('search_product')}
+            placeholderTextColor={colors.textSecondary}
+            autoFocus
+            onChangeText={_.debounce((text: string) => {
+              setSearchWord(text);
+            }, 300)}
+            keyboardAppearance="dark"
+          />
+        </View>
+        {searchProducts?.products?.length && <SearchList searchProducts={searchProducts?.products} />}
+        {isLoading && <ActivityIndicator animating />}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

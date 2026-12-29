@@ -1,6 +1,16 @@
+import { ProductReview } from '@/src/api/productsResponse.dto';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ActivityIndicator, FlatList, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Dimensions,
+  FlatList,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import Card from '../../../components/card';
 import useProductDetails from '../../../hooks/products/useProductDetails';
 import colors from '../../../theme/colors';
@@ -8,7 +18,7 @@ import colors from '../../../theme/colors';
 export default function Category() {
   const { productId } = useLocalSearchParams();
 
-  const { data: product, isLoading } = useProductDetails(productId as string);
+  const { data: product, isLoading } = useProductDetails(String(productId));
 
   if (isLoading) {
     return <ActivityIndicator />;
@@ -17,6 +27,27 @@ export default function Category() {
   if (!product) {
     return;
   }
+
+  const productDetailsItem = ({ item }: { item: ProductReview }) => (
+    <View style={styles.reviewItem}>
+      <View style={styles.reviewRatingRow}>
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Ionicons
+            key={i}
+            name={i < Math.round(item.rating) ? 'star' : 'star-outline'}
+            size={ratingIconSize}
+            color="#FFD700"
+            style={styles.ratingIcon}
+          />
+        ))}
+        <Text style={styles.reviewRatingValue}>{item.rating}</Text>
+      </View>
+      <Text style={styles.reviewComment}>{item.comment}</Text>
+      <Text style={styles.reviewMeta}>
+        {item.reviewerName} • {new Date(item.date).toLocaleDateString()}
+      </Text>
+    </View>
+  );
 
   return (
     <View style={styles.viewStyle}>
@@ -61,32 +92,16 @@ export default function Category() {
           <FlatList
             data={product?.reviews}
             keyExtractor={(item) => item?.reviewerEmail}
-            renderItem={({ item }) => (
-              <View style={styles.reviewItem}>
-                <View style={styles.reviewRatingRow}>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Ionicons
-                      key={i}
-                      name={i < Math.round(item.rating) ? 'star' : 'star-outline'}
-                      size={14}
-                      color="#FFD700"
-                      style={{ marginRight: 1 }}
-                    />
-                  ))}
-                  <Text style={styles.reviewRatingValue}>{item.rating}</Text>
-                </View>
-                <Text style={styles.reviewComment}>{item.comment}</Text>
-                <Text style={styles.reviewMeta}>
-                  {item.reviewerName} • {new Date(item.date).toLocaleDateString()}
-                </Text>
-              </View>
-            )}
+            renderItem={productDetailsItem}
           />
         </Card>
       </ScrollView>
     </View>
   );
 }
+
+const deviceWidth = Dimensions.get('window').width;
+const ratingIconSize = deviceWidth < 380 ? 12 : 20;
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -121,10 +136,10 @@ const styles = StyleSheet.create({
   productImage: {
     width: '100%',
     height: 300,
-    padding: 14,
+    padding: deviceWidth < 380 ? 5 : 2,
   },
   descriptionStyle: {
-    fontSize: 15,
+    fontSize: deviceWidth < 380 ? 10 : 15,
     color: colors.textSecondary,
     marginBottom: 10,
     marginLeft: 2,
@@ -169,9 +184,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 2,
   },
-  reviewRatingValue: { fontSize: 12, color: colors.textSecondary, marginLeft: 4 },
-  reviewComment: { fontSize: 13, color: colors.text, marginBottom: 2 },
-  reviewMeta: { fontSize: 11, color: colors.textSecondary },
+  ratingIcon: { marginRight: 1 },
+  reviewRatingValue: { fontSize: deviceWidth < 380 ? 12 : 15, color: colors.textSecondary, marginLeft: 4 },
+  reviewComment: { fontSize: deviceWidth < 380 ? 12 : 15, color: colors.text, marginBottom: 2 },
+  reviewMeta: { fontSize: deviceWidth < 380 ? 8 : 10, color: colors.textSecondary },
   priceStyle: {
     fontSize: 15,
     padding: 10,

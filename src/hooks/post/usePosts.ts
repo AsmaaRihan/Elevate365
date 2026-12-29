@@ -8,6 +8,6 @@ export const usePosts = () => {
 
   return useQuery({
     queryKey: ['posts'],
-    queryFn: fetchPosts,
+    queryFn: () => fetchPosts({ pageParam: 0 }),
   });
 };

@@ -7,6 +7,7 @@ const SearchList = ({ searchProducts }: { searchProducts: Product[] }) => {
   return (
     <FlatList
       data={searchProducts}
+      scrollEnabled={false}
       key={'searchProducts_flat_list'}
       style={styles.flatListStyle}
       ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: '#ccc' }} />}
@@ -35,6 +36,7 @@ const SearchList = ({ searchProducts }: { searchProducts: Product[] }) => {
           </View>
         </Pressable>
       )}
+      keyExtractor={(item, index) => `${item.id}-${index}`}
     />
   );
 };

@@ -24,15 +24,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="posts"
-        options={{
-          title: t('posts'),
-          tabBarIcon: ({ size, color }) => (
-            <Feather name="file-text" size={size} color={color} iconType="solid" />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="settings"
         options={{
           title: t('settings'),
